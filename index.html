@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Forma — a little room to think</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Forma home"><span class="brand-mark"><i></i><i></i><i></i></span><span>forma<span class="brand-period">.</span></span></a>
+      <button class="new-chat" id="newChat"><span class="plus">＋</span> New conversation <kbd>⌘ K</kbd></button>
+      <div class="sidebar-caption">YOUR SPACE</div>
+      <button class="history-item active"><span class="history-icon">◦</span><span>New conversation</span></button>
+      <div class="sidebar-bottom"><div class="sidebar-note"><div class="note-icon">✳</div><div><strong>A quieter kind of AI.</strong><span>Your thoughts stay yours.</span></div></div><button class="profile" id="openSettings"><span class="avatar">Y</span><span class="profile-copy"><strong>Your workspace</strong><small>Personal plan</small></span><span class="dots">•••</span></button></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar"><div class="topbar-left"><span class="mobile-brand">forma<span>.</span></span><span class="current-chat">New conversation</span><span class="private-pill"><span></span> Private session</span></div><button class="settings-button" id="headerSettings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9L16 20.5h-2.8l-.3-1.8a8 8 0 0 1-1.8-.7l-1.5.9-2-2 1-1.5a8 8 0 0 1-.6-1.8l-1.8-.4v-2.8l1.8-.4a8 8 0 0 1 .7-1.7l-.9-1.6 2-2 1.5 1a8 8 0 0 1 1.8-.6l.4-1.8h2.8l.4 1.8a8 8 0 0 1 1.7.7l1.6-.9 2 2-1 1.5a8 8 0 0 1 .6 1.8l1.8.4v2.8l-1.8.4a8 8 0 0 1-.6 1.2Z"/></svg><span>Settings</span></button></header>
+
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="welcome-symbol"><span class="spark spark-one">✳</span><span class="spark spark-two">✦</span><div class="orb"><i></i><i></i><i></i></div></div>
+          <div class="eyebrow">A LITTLE ROOM TO THINK</div>
+          <h1>Good things start<br>with a <em>question.</em></h1>
+          <p>Bring a half-formed thought, a big idea, or whatever's<br class="desktop-break"> on your mind. We'll figure it out together.</p>
+          <div class="suggestions"><button class="suggestion" data-prompt="Help me untangle a thought that’s been on my mind."><span>↗</span><span>Untangle a thought</span><b>↗</b></button><button class="suggestion" data-prompt="I want to learn something interesting today. Surprise me."><span>✳</span><span>Teach me something new</span><b>↗</b></button><button class="suggestion" data-prompt="Help me come up with a few fresh ideas for a project."><span>✧</span><span>Get ideas flowing</span><b>↗</b></button><button class="suggestion" data-prompt="Help me make a simple plan for the week ahead."><span>⌁</span><span>Make a little plan</span><b>↗</b></button></div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <div class="composer-wrap"><div class="composer" id="composer"><textarea id="prompt" rows="1" placeholder="Ask anything, big or small…" aria-label="Your message"></textarea><div class="composer-tools"><div class="composer-hint"><span class="hint-spark">✳</span><span>Curiosity welcome</span></div><button class="send-button" id="send" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button></div></div><div class="composer-foot">Forma can make mistakes. Trust your judgment, especially with important things.</div></div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden><section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><button class="modal-close" id="closeSettings" aria-label="Close">×</button><div class="modal-icon">✳</div><div class="eyebrow">MAKE IT YOURS</div><h2 id="settingsTitle">A few little settings.</h2><p class="modal-intro">Paste your unified FreeLLMAPI key from the local dashboard. It stays in this page's memory and clears when you close or refresh it.</p><label class="field-label" for="apiKey">FREELLMAPI UNIFIED KEY</label><div class="key-field"><input type="password" id="apiKey" placeholder="freellmapi-…" autocomplete="off" spellcheck="false"><button id="toggleKey" type="button">Show</button></div><label class="field-label model-label" for="model">ROUTING</label><select id="model"><option value="auto">Auto · balanced routing</option><option value="auto:fast">Auto · faster responses</option><option value="auto:smart">Auto · stronger models</option><option value="fusion">Fusion · combine model answers</option></select><div class="key-note"><span>⌑</span><span>Your unified key is sent to FreeLLMAPI on your computer at 127.0.0.1:3001. It is never saved to a file.</span></div><button class="save-settings" id="saveSettings">Save settings <span>→</span></button><button class="clear-key" id="clearKey">Remove saved key</button></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

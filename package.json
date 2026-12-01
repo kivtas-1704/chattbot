@@ -1,0 +1,7 @@
+{
+  "name": "little-chatbot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A clean, private-by-default AI chat starter.",
+  "scripts": { "start": "node server.js" }
+}
